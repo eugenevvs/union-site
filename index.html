@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090b">
+  <title>Network Users Union — Together, We Can Achieve More</title>
+  <style>
+    :root {
+      --white: #f5f5f5;
+      --muted: rgba(255,255,255,.78);
+      --line: rgba(255,255,255,.32);
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; margin: 0; }
+    body {
+      min-height: 100vh;
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      background: #090a0c;
+    }
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 28px clamp(22px, 4vw, 64px) 42px;
+      /* COLORFUL NUU BACKGROUND — adjust these gradients to change the atmosphere. */
+      background:
+        linear-gradient(115deg, rgba(5,7,18,.42) 0%, rgba(5,7,18,.22) 48%, rgba(5,7,18,.48) 100%),
+        radial-gradient(ellipse at 72% 20%, rgba(145,72,255,.72) 0%, transparent 42%),
+        radial-gradient(ellipse at 23% 28%, rgba(25,118,255,.68) 0%, transparent 43%),
+        radial-gradient(ellipse at 62% 82%, rgba(0,190,170,.48) 0%, transparent 42%),
+        radial-gradient(ellipse at 88% 72%, rgba(255,90,145,.32) 0%, transparent 38%),
+        linear-gradient(135deg, #111a38 0%, #10152b 48%, #07131d 100%);
+    }
+    /* Abstract diagonal light and architectural texture, built in so no assets are required. */
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -15%;
+      background:
+        linear-gradient(118deg, transparent 0 43%, rgba(130,170,255,.13) 43.2%, rgba(190,130,255,.07) 51%, transparent 62%),
+        repeating-linear-gradient(165deg, transparent 0 70px, rgba(255,255,255,.025) 71px, transparent 73px);
+      transform: rotate(-5deg);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 150px;
+      height: 330px;
+      left: 50%;
+      top: 37%;
+      transform: translateX(-50%) rotate(7deg);
+      opacity: .42;
+      background:
+        radial-gradient(ellipse at 50% 12%, #020304 0 11%, transparent 12%),
+        linear-gradient(#020304, #020304);
+      clip-path: polygon(42% 0,58% 0,65% 15%,75% 24%,70% 43%,88% 66%,100% 100%,58% 100%,50% 78%,38% 100%,0 100%,22% 64%,35% 42%,29% 24%,37% 14%);
+      filter: blur(2px);
+      pointer-events: none;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      font-size: 14px;
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+    }
+    .contact-emails {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 11px;
+      letter-spacing: .2px;
+      color: rgba(255,255,255,.72);
+    }
+    .contact-emails a {
+      color: inherit;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .contact-emails a:hover { color: #fff; }
+.socials a {
+      width: 30px; height: 30px; border: 1px solid rgba(255,255,255,.55);
+      border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+      color: white; text-decoration: none; font-size: 12px; font-weight: 600;
+      transition: background .2s ease;
+    }
+    .socials a:hover { background: rgba(255,255,255,.18); }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .support-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 17px;
+      border: 1px solid rgba(225,205,255,.72);
+      border-radius: 999px;
+      color: #fff;
+      background: linear-gradient(110deg, rgba(130,85,220,.28), rgba(30,145,170,.20));
+      box-shadow: 0 5px 22px rgba(90,65,170,.16);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      white-space: nowrap;
+    }
+
+.main {
+      width: min(100%, 900px);
+      margin: 74px auto 0;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .logo {
+      width: 76px; height: 76px; border: 2px solid white; border-radius: 50%;
+      margin: 0 auto 12px; display: grid; place-items: center;
+      font-size: 23px; font-weight: 400; letter-spacing: 1px; line-height: 1;
+    }
+    .logo-expansion {
+      margin: 0 auto 30px;
+      color: rgba(255,255,255,.78);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2.2px;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .logo-origin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: -20px auto 28px;
+      color: rgba(255,255,255,.62);
+      font-size: 10px;
+      line-height: 1.5;
+      letter-spacing: .7px;
+    }
+    .origin-word {
+      color: rgba(220,210,255,.9);
+      font-weight: 700;
+      letter-spacing: 1.2px;
+    }
+    .origin-detail { font-weight: 400; }
+    h1 {
+      font-size: clamp(34px, 4vw, 48px);
+      line-height: 1.18; font-weight: 300; letter-spacing: .2px;
+      margin: 0 0 20px;
+    }
+    .subtitle {
+      font-size: 15px; line-height: 1.65; color: rgba(255,255,255,.9);
+      margin: 0 auto; max-width: 650px;
+    }
+    .people {
+      margin: 86px auto 0;
+      font-size: clamp(58px, 7vw, 82px);
+      line-height: 1; font-weight: 300; letter-spacing: 2px;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .people-label {
+      margin-top: 17px; font-size: 14px; font-weight: 700;
+      letter-spacing: 3px; color: rgba(255,255,255,.78);
+    }
+.join-section {
+      width: min(100%, 860px);
+      margin: 58px auto 0;
+      padding: 30px clamp(18px, 4vw, 38px);
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      border: 1px solid rgba(190,175,255,.38);
+      border-radius: 14px;
+      background:
+        linear-gradient(120deg, rgba(90,65,170,.22), rgba(25,100,145,.18)),
+        rgba(8,12,28,.34);
+      box-shadow: 0 16px 48px rgba(0,0,0,.18);
+    }
+    .join-kicker {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: rgba(215,205,255,.95);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+    .join-section h2 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 500;
+    }
+    .join-section p {
+      max-width: 590px;
+      margin: 0 auto 22px;
+      color: rgba(255,255,255,.82);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .join-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .join-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 175px;
+      padding: 12px 20px;
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(255,255,255,.10);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .join-button:hover {
+      background: rgba(255,255,255,.22);
+      transform: translateY(-2px);
+    }
+    .steps-section {
+      width: min(100%, 1180px);
+      margin: 66px auto 0;
+      position: relative;
+      z-index: 1;
+    }
+    .steps-heading { text-align: center; margin-bottom: 24px; }
+    .steps-kicker {
+      display: inline-block; margin-bottom: 9px;
+      color: rgba(210,205,255,.9); font-size: 10px;
+      font-weight: 700; letter-spacing: 3px;
+    }
+    .steps-heading h2 {
+      margin: 0; font-size: clamp(22px, 2.5vw, 28px);
+      font-weight: 400;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .step-card {
+      min-height: 150px;
+      padding: 20px 17px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 10px;
+      background: rgba(8,12,28,.28);
+      backdrop-filter: blur(8px);
+      text-align: left;
+    }
+    .step-number {
+      display: block; margin-bottom: 20px;
+      color: rgba(205,190,255,.95);
+      font-size: 12px; font-weight: 700; letter-spacing: 2px;
+    }
+    .step-card h3 { margin: 0 0 9px; font-size: 16px; font-weight: 500; }
+    .step-card p {
+      margin: 0; color: rgba(255,255,255,.72);
+      font-size: 12px; line-height: 1.55;
+    }
+
+      .video-section { margin-top: 46px; }
+      .video-heading { margin-bottom: 16px; }
+      .video-heading p { font-size: 13px; }
+  
+    .video-section {
+      width: min(100%, 860px);
+      margin: 58px auto 0;
+      position: relative;
+      z-index: 1;
+    }
+    .video-heading { text-align: center; margin: 0 auto 22px; }
+    .video-kicker {
+      display: inline-block; margin-bottom: 10px;
+      color: rgba(210,205,255,.92); font-size: 10px;
+      font-weight: 700; letter-spacing: 3px;
+    }
+    .video-heading h2 {
+      margin: 0 0 9px; font-size: clamp(22px, 2.6vw, 30px);
+      font-weight: 400;
+    }
+    .video-heading p {
+      margin: 0; color: rgba(255,255,255,.8);
+      font-size: 14px; line-height: 1.6;
+    }
+    .video-frame {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      overflow: hidden; border: 1px solid rgba(255,255,255,.22);
+      border-radius: 14px; background: rgba(0,0,0,.45);
+      box-shadow: 0 18px 60px rgba(0,0,0,.28);
+    }
+    .video-frame iframe {
+      position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+    }
+    
+    @media (max-width: 700px) {
+      .hero { padding: 20px 20px 30px; min-height: 100svh; }
+      .topbar { align-items: flex-start; }
+.contacts span + span { border: 0; padding-left: 0; }
+.socials { gap: 7px; }
+      .socials a { width: 27px; height: 27px; }
+      .main { margin-top: 72px; }
+      .logo { margin-bottom: 27px; }
+      .people { margin-top: 66px; }
+      .video-section { margin-top: 46px; }
+      .video-heading { margin-bottom: 16px; }
+      .video-heading p { font-size: 13px; }
+.join-section { margin-top: 44px; }
+      .join-links { flex-direction: column; align-items: stretch; }
+      .join-button { width: 100%; }
+      .steps-section { margin-top: 54px; }
+      .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .step-card { min-height: 135px; }
+    }
+    @media (max-width: 420px) {
+      .topbar { flex-direction: column; align-items: center; gap: 14px; }
+      .contact-emails { justify-content: center; gap: 7px 14px; }
+      .topbar-actions { flex-wrap: wrap; justify-content: center; gap: 12px; }
+.main { margin-top: 54px; }
+      .subtitle { font-size: 14px; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .step-card { min-height: auto; padding: 17px; }
+      .step-number { margin-bottom: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="hero">
+    <header class="topbar">
+      <nav class="contact-emails" aria-label="Contact email addresses">
+        <a href="mailto:info@nuu.example">info@nuu.example</a>
+        <a href="mailto:community@nuu.example">community@nuu.example</a>
+        <a href="mailto:support@nuu.example">support@nuu.example</a>
+      </nav>
+      <div class="topbar-actions">
+        <span class="support-button" aria-label="Support NUU — donation link coming soon">SUPPORT NUU</span>
+        <nav class="socials" aria-label="Social links">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="X">𝕏</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="main">
+      <div class="logo" aria-label="Логотип NUU">NUU</div>
+      <div class="logo-expansion" data-i18n="brandExpansion">Network Users Union</div>
+      <div class="logo-origin">
+        <span class="origin-word">NǀUÙ</span>
+        <span class="origin-detail">“Vessel / boat” · Juǀʼhoan</span>
+      </div>
+      <h1>Together, we can achieve more</h1>
+      <p class="subtitle">A space for communication, mutual support, and bringing people together. Openness, cooperation, and shared interests matter here.</p>
+
+      <!-- Change this number to update the member count. -->
+      <div class="people" id="member-count">12580</div>
+      <div class="people-label">MEMBERS</div>
+    </section>
+
+    <section class="video-section" aria-labelledby="video-title">
+      <div class="video-heading">
+        <span class="video-kicker">DISCOVER NUU</span>
+        <h2 id="video-title">Get to know the Network Users Union</h2>
+        <p>Watch our introduction and discover the idea behind the community.</p>
+      </div>
+      <div class="video-frame">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/qGFAT-eZ4Qc?rel=0"
+          title="Network Users Union — presentation video"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </section>
+
+    <section class="join-section" aria-labelledby="join-title">
+      <span class="join-kicker">BE PART OF NUU</span>
+      <h2 id="join-title">Join All Three Groups</h2>
+      <p>For reliable communication, please join all three NUU Telegram groups. This way, if one group becomes unavailable, you can stay connected and keep receiving updates through the others.</p>
+      <div class="join-links">
+        <!-- Replace each # with the invitation link to the relevant Telegram group. -->
+        <a class="join-button" href="#" target="_blank" rel="noopener noreferrer">JOIN GROUP 01</a>
+        <a class="join-button" href="#" target="_blank" rel="noopener noreferrer">JOIN GROUP 02</a>
+        <a class="join-button" href="#" target="_blank" rel="noopener noreferrer">JOIN GROUP 03</a>
+      </div>
+    </section>
+
+    <section class="steps-section" aria-labelledby="steps-title">
+      <div class="steps-heading">
+        <span class="steps-kicker">HOW WE MOVE FORWARD</span>
+        <h2 id="steps-title">Our steps</h2>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-number">01</span>
+          <h3>Build a Community of One Million</h3>
+          <p>Bring together at least one million people around a shared vision and a common voice.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">02</span>
+          <h3>Call for Fair Value Distribution</h3>
+          <p>Present a petition to the major players in the digital economy, calling for a fairer distribution of the value people help create.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">03</span>
+          <h3>Create for People</h3>
+          <p>Build shared spaces and resources where people can create useful things for one another and shape a sense of identity in a changing world.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">04</span>
+          <h3>Build Our Own Services</h3>
+          <p>Develop community-owned services that share advertising revenue with people, so users are contributors and beneficiaries—not just the product.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">05</span>
+          <h3>Put People at the Center</h3>
+          <p>Create a more human future: people making things for people, with fairer ways to share the value and resources we generate together.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
